@@ -93,3 +93,4 @@ requestAnimationFrame(frame);
 let ac=null,muted=false;
 function beep(f,d,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||"square";o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+(d||.12));o.stop(ac.currentTime+(d||.12));}catch(e){}}
 function chime(tier){for(let i=0;i<=tier;i++)setTimeout(()=>beep(300+i*90,.12),i*70);}
+

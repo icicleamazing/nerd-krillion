@@ -82,6 +82,10 @@ After every prompt the game pauses on a result screen (a creature, the rating, y
 | One in a krillion | 100 | 1000 m |
 | No catch | 0 | 0 m |
 
+Each prompt is weighted so most answers are rare or more common, with only 2 to 4 deep cuts and at most **one** "one in a krillion" (short lists get fewer). Answers found on the wiki that aren't on a list never rate above deep cut. If you add answers, keep to that shape.
+
+Rating colours: no catch grey, plankton bluish-purple, too clever light blue, schooler green, rare orange, deep cut dark purple, one in a krillion yellow (`.t1` to `.t6` at the bottom of `style.css`, and the palettes in `sprites.js`).
+
 The values are `PTS` and `METERS` in `common.js`; the splash lines are `LINES` in `game.js`; the creatures are in `sprites.js`.
 
 Typo forgiveness is deliberately strict: names of 6 letters or fewer must match exactly, 7 to 10 letters forgive one typo, 11 or more forgive two (and the first letter must be right).

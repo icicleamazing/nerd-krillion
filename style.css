@@ -123,3 +123,9 @@ body:not([data-mode="result"]) #result{display:none!important}
 #rsprite{position:static;top:auto;height:auto}
 #hud,.ib{z-index:5}
 #result{background:rgba(2,8,16,.38)}
+
+/* rating colours: no catch grey, plankton bluish-purple, too clever light blue, schooler green, rare orange, deep cut dark purple, krillion yellow */
+.t1,#result[data-tier="1"]{--tc:#8c9bff}.t2,#result[data-tier="2"]{--tc:#8fdcff}.t3,#result[data-tier="3"]{--tc:#3bd16f}
+.t4,#result[data-tier="4"]{--tc:#ff8a2a}.t5,#result[data-tier="5"]{--tc:#8a3fe0}.t6,#result[data-tier="6"]{--tc:#ffe03a}
+#result[data-tier="0"]{--tc:#8b97a3}
+.chip.t5{color:#fff}

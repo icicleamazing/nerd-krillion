@@ -1,7 +1,7 @@
 /* Krillion: Deep Lore: creature sprites for the between-prompt result screen. Needs scene.js (drawShrimp). */
 const SPRITES = {
   // 0 = no catch: an empty hook
-  0: { pal: { l: "#6b7f95", h: "#a9bccd", b: "#9fd8ee", x: "#4a6a86" }, rows: [
+  0: { pal: { l: "#7d8791", h: "#aab3bc", b: "#9aa4ae", x: "#56606a" }, rows: [
     ".......l........",
     ".......l........",
     ".......l........",
@@ -22,7 +22,7 @@ const SPRITES = {
     "..xxxxxxxxxxxx.."
   ] },
   // 1 = plankton: drifting bubbles and specks
-  1: { pal: { o: "#9fd8ee", d: "#4a8fb0", s: "#d7f3ff" }, rows: [
+  1: { pal: { o: "#8c9bff", d: "#5560c8", s: "#d6dcff" }, rows: [
     "................",
     "....o...........",
     "...o.o......o...",
@@ -43,7 +43,7 @@ const SPRITES = {
     "................"
   ] },
   // 2 = too clever: a light bulb
-  2: { pal: { y: "#ffd54a", w: "#fff6c2", g: "#8a97a8", G: "#5c6879", a: "#c79a1a" }, rows: [
+  2: { pal: { y: "#8fdcff", w: "#e6f8ff", g: "#8a97a8", G: "#5c6879", a: "#4fa8d0" }, rows: [
     "................",
     ".....yyyyyy.....",
     "....yyyyyyyy....",
@@ -64,7 +64,7 @@ const SPRITES = {
     "................"
   ] },
   // 3 = schooler: a school of fish
-  3: { pal: { c: "#2ad4ef", b: "#8ff0ff", d: "#1796ad", w: "#ffffff", k: "#06202a" }, rows: [
+  3: { pal: { c: "#3bd16f", b: "#9af0b4", d: "#228f4b", w: "#ffffff", k: "#06200f" }, rows: [
     "................",
     "..........c.....",
     ".........ccc.cc.",
@@ -85,7 +85,7 @@ const SPRITES = {
     "................"
   ] },
   // 4 = rare: a red squid
-  4: { pal: { r: "#ff3b4a", d: "#b81d32", f: "#ff7a86", W: "#ffffff", k: "#2a0710" }, rows: [
+  4: { pal: { r: "#ff8a2a", d: "#c25a10", f: "#ffb066", W: "#ffffff", k: "#2a1204" }, rows: [
     "..r..r..r..r....",
     "..r..r..r..r....",
     "...r.r..r.r.....",
@@ -106,7 +106,7 @@ const SPRITES = {
     "................"
   ] },
   // 5 = deep cut: an anglerfish
-  5: { pal: { p: "#8f6bff", d: "#5b3fc0", l: "#8ff7ff", W: "#ffffff", k: "#10062a", t: "#d9ccff" }, rows: [
+  5: { pal: { p: "#7a2fd0", d: "#4c1a96", l: "#8ff7ff", W: "#ffffff", k: "#10062a", t: "#e0d0ff" }, rows: [
     "...........ll.......",
     "..........l..l......",
     ".........l..........",
@@ -131,7 +131,7 @@ function drawSprite(cv, tier) {
   const ctx = cv.getContext("2d");
   if (tier === 6) {                       // one in a krillion: the shrimp itself
     cv.width = 34; cv.height = 26; ctx.clearRect(0, 0, 34, 26);
-    drawShrimp(ctx, 15, 12, 0, false);
+    drawShrimp(ctx, 15, 12, 0, false, { body: "#ffe03a", body2: "#f0c420", hi: "#fff39a", shade: "#b8940f", legs: "#fff0a0", t1: "#ffd84a", t2: "#ffc21f", ant1: "#fff0a0", ant2: "#ffd84a" });   // yellow
     return;
   }
   const s = SPRITES[tier] || SPRITES[0], w = s.rows[0].length, h = s.rows.length;
