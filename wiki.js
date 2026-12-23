@@ -31,7 +31,7 @@ const Wiki = {
   // Does this page satisfy the prompt's rule?
   judge(rule, page) {
     if (!rule) return false;
-    if (rule.page) return rule.page.some(t => norm(t) === norm(page.title));
+    if (rule.page) return rule.page.some(t => norm(t) === norm(page.title)) && norm(page.typed) !== norm(page.title);   // must be a different name for the same thing
     const cats = page.cats.map(norm);
     const has = list => list.some(k => { const n = norm(k); return cats.some(c => c.indexOf(n) >= 0); });
     const groups = Array.isArray(rule.cats[0]) ? rule.cats : [rule.cats];
@@ -60,5 +60,5 @@ const Wiki = {
     return { ok: false, page: firstPage };
   },
   // Bigger wiki pages are better-known subjects, so they get an easier rarity tier.
-  tier(length) { return length > 30000 ? 3 : length > 12000 ? 4 : length > 4000 ? 5 : 6; }
+  tier(length) { return length > 25000 ? 3 : length > 8000 ? 4 : 5; }   // "one in a krillion" is reserved for the lists
 };
