@@ -37,7 +37,7 @@ If several are set, the order is formEndpoint, then suggestEmail, then githubRep
 
 Players see:
 - **Suggest it**: shown next to a rejected answer. Sends the prompt, the answer and their note. The timer pauses while the dialog is open.
-- **Suggest a category**: on the menu and on the results screen. Sends a category name plus example prompts.
+- **Suggest a category** and **Recommend a prompt**: on the results screen (the category button is also on the menu). The prompt button sends a "Name a …" prompt plus example answers.
 
 ## 3. Automatic answer detection (free)
 
@@ -82,7 +82,7 @@ After every prompt the game pauses on a result screen (a creature, the rating, y
 | One in a krillion | 100 | 1000 m |
 | No catch | 0 | 0 m |
 
-Each prompt is weighted so most answers are rare or more common, with only 2 to 4 deep cuts and at most **one** "one in a krillion" (short lists get fewer). Answers found on the wiki that aren't on a list never rate above deep cut. If you add answers, keep to that shape.
+Each prompt is weighted so most answers are rare or more common, with 2 to 4 deep cuts (1 on short lists) and **exactly one** "one in a krillion". No list is shorter than 4 answers. Answers found on the wiki that aren't on a list never rate above deep cut. If you add answers, keep to that shape.
 
 Rating colours: no catch grey, plankton bluish-purple, too clever light blue, schooler green, rare orange, deep cut dark purple, one in a krillion yellow (`.t1` to `.t6` at the bottom of `style.css`, and the palettes in `sprites.js`).
 

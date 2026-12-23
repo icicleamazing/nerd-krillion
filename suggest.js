@@ -6,9 +6,10 @@ const Suggest = (() => {
   let sent = 0;
 
   function compose(p) {
-    const subject = "[Krillion] " + (p.kind === "category" ? "Category idea: " + (p.title || "") : "Answer suggestion: " + (p.answer || ""));
+    const subject = "[Krillion] " + (p.kind === "category" ? "Category idea: " + (p.title || "") : p.kind === "prompt" ? "Prompt idea: " + (p.title || "") : "Answer suggestion: " + (p.answer || ""));
     const lines = ["Game: " + (p.page || "menu")];
     if (p.kind === "answer") lines.push("Prompt: " + p.prompt, "Suggested answer: " + p.answer, "Why it's right / link: " + (p.note || "(none)"));
+    else if (p.kind === "prompt") lines.push("Prompt idea: " + p.title, "Example answers / notes:", p.note || "(none)");
     else lines.push("Category idea: " + p.title, "Example prompts and answers / notes:", p.note || "(none)");
     if (p.email) lines.push("", "Reply to: " + p.email);
     return { subject, text: lines.join("\n") };
@@ -42,17 +43,17 @@ const Suggest = (() => {
 
   // p: { kind: "answer"|"category", page, prompt?, answer? }   onClose: called when the dialog closes
   function open(p, onClose) {
-    const isCat = p.kind === "category";
+    const isCat = p.kind === "category" || p.kind === "prompt", isPrompt = p.kind === "prompt";
     const ov = el("div", { class: "ov dlg", role: "dialog", "aria-modal": "true" });
     const box = el("div", { class: "px box" });
-    box.appendChild(el("label", { text: isCat ? "Suggest a category" : "Suggest an answer" }));
-    box.appendChild(el("h1", { text: isCat ? "What should we dive into next?" : "“" + p.answer + "”", style: "font-size:24px" }));
-    const intro = isCat ? "Tell me a topic you’d love a rare-answer game about, ideally with a few example prompts and answers."
+    box.appendChild(el("label", { text: isPrompt ? "Recommend a prompt" : isCat ? "Suggest a category" : "Suggest an answer" }));
+    box.appendChild(el("h1", { text: isPrompt ? "What should we ask next?" : isCat ? "What should we dive into next?" : "“" + p.answer + "”", style: "font-size:24px" }));
+    const intro = isPrompt ? "Write a prompt in the form “Name a …” for this game, ideally with a few correct answers (rare ones are the best part)." : isCat ? "Tell me a topic you’d love a rare-answer game about, ideally with a few example prompts and answers."
       : "Prompt: " + p.prompt + ". Tell me why it’s correct (a link helps) and I’ll consider adding it.";
     box.appendChild(el("p", { text: intro }));
     let title = null;
-    if (isCat) { title = el("input", { type: "text", maxlength: "80", placeholder: "Category name, e.g. Obscure Zelda lore", "aria-label": "Category name" }); box.appendChild(title); }
-    const note = el("textarea", { rows: "4", maxlength: "1500", placeholder: isCat ? "Example prompts and answers (optional)" : "Why is it correct? A link helps (optional)", "aria-label": "Details" });
+    if (isCat) { title = el("input", { type: "text", maxlength: "80", placeholder: isPrompt ? "Prompt, e.g. Name a ship of Middle-earth" : "Category name, e.g. Obscure Zelda lore", "aria-label": isPrompt ? "Prompt" : "Category name" }); box.appendChild(title); }
+    const note = el("textarea", { rows: "4", maxlength: "1500", placeholder: isPrompt ? "Correct answers, one per line (optional)" : isCat ? "Example prompts and answers (optional)" : "Why is it correct? A link helps (optional)", "aria-label": "Details" });
     const email = el("input", { type: "email", maxlength: "120", placeholder: "Your email, only if you want a reply (optional)", "aria-label": "Your email" });
     const trap = el("input", { type: "text", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", style: "position:absolute;left:-9999px" });
     box.appendChild(note); box.appendChild(email); box.appendChild(trap);
@@ -71,7 +72,7 @@ const Suggest = (() => {
 
     send.onclick = async () => {
       if (trap.value) return close();                       // bots fill the hidden field
-      if (isCat && !title.value.trim()) { status.textContent = "Please give the category a name."; title.focus(); return; }
+      if (isCat && !title.value.trim()) { status.textContent = isPrompt ? "Please write the prompt." : "Please give the category a name."; title.focus(); return; }
       if (sent >= 6) { status.textContent = "That’s plenty for now. Thank you!"; return; }
       send.disabled = true; status.textContent = "Sending…";
       try {

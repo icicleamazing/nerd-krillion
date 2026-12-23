@@ -36,7 +36,7 @@ function intro() {
   $("ititle").textContent = C.name;
   $("iblurb").textContent = C.blurb + " Seven prompts, 25 seconds each, one scoring answer per prompt. Answers that aren’t recognized don’t count, so keep trying until time runs out.";
   $("inote").textContent = checkingOn ? "Answer checking is on: if you type something that isn’t on my list, I’ll look it up on " + (CFG.verifyUrl ? "the web" : WIKIS.map(w => w.name).join(" or ")) + ". Real answers still score, and obscure ones score big. The timer pauses while I check." : "";
-  $("sugcat").hidden = !Suggest.enabled();
+  $("sugcat").hidden = !Suggest.enabled(); $("sugprompt").hidden = !Suggest.enabled();
   mode("intro");
 }
 function start() {
@@ -181,6 +181,7 @@ function suggestAnswer(a) {
 }
 $("hint").addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-suggest]"); if (b) suggestAnswer(b.getAttribute("data-suggest")); });
 $("sugcat").onclick = () => Suggest.open({ kind: "category", page: C.name });
+$("sugprompt").onclick = () => Suggest.open({ kind: "prompt", page: C.name });
 $("rbtn").onclick = descend;
 document.addEventListener("keydown", e => {
   if (document.body.dataset.mode === "result" && Date.now() - resultAt > 500 && !e.repeat && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); descend(); }
