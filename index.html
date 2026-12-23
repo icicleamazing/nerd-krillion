@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krillion: Deep Lore</title>
+<meta name="description" content="Pick a rare-answer trivia dive: obscure Middle-earth or obscure PHIGHTING!.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2310294a'/%3E%3Crect x='3' y='5' width='10' height='6' fill='%23ff4a68'/%3E%3Crect x='11' y='6' width='2' height='2' fill='%231a0a14'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="menu">
+<canvas id="cv"></canvas><canvas id="rv"></canvas>
+<div class="ov"><div class="px box">
+  <label>Pick your dive</label>
+  <h1>Krillion: Deep Lore</h1>
+  <p>Seven prompts, 25 seconds each. Type one answer. The rarer your answer, the deeper your shrimp dives.</p>
+  <a class="cat" href="middle-earth.html"><span class="e"><span class="ico ring"></span></span><span><b>Obscure Middle-earth</b><small>Beyond the movies: hobbits, kings, beasts, battles, rivers and more.</small></span></a>
+  <a class="cat" href="phighting.html"><span class="e"><svg class="ico" viewBox="0 0 16 16" shape-rendering="crispEdges"><g fill="#cfe3f5"><rect x="14" y="1" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/></g><g fill="#e8c14a"><rect x="4" y="7" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/></g><g fill="#b4462f"><rect x="5" y="10" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/></g></svg></span><span><b>Obscure PHIGHTING!</b><small>Roblox’s class-based shooter: maps, classes, skins, events and cut content.</small></span></a>
+  <div class="btns"><button class="pb g2" id="sugcat" hidden>Suggest a category</button></div>
+  <p class="fine">Unofficial fan game, not affiliated with krillion.io, the Tolkien Estate or Phighting’s creators.</p>
+</div></div>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="suggest.js"></script>
+<script src="scene.js"></script>
+<script>if(Suggest.enabled())document.getElementById("sugcat").hidden=false;document.getElementById("sugcat").onclick=()=>Suggest.open({kind:"category",page:"Menu"});</script>
+</body>
+</html>

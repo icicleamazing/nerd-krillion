@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krillion: Deep Lore: Obscure PHIGHTING!</title>
+<meta name="description" content="Rare-answer trivia on obscure PHIGHTING! (Roblox) facts. The rarer your answer, the deeper your shrimp dives.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2310294a'/%3E%3Crect x='3' y='5' width='10' height='6' fill='%23ff4a68'/%3E%3Crect x='11' y='6' width='2' height='2' fill='%231a0a14'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="intro">
+<canvas id="cv"></canvas><canvas id="rv"></canvas>
+
+<div id="hud" class="h">
+  <div class="px hp"><label>Depth</label><b id="dep" class="cy">0m</b></div>
+  <div class="mid"><div id="sqs"></div><label id="plab">Prompt 1 of 7</label></div>
+  <div class="px hp right"><label>Score</label><b id="sc" class="pk">0</b></div>
+</div>
+<button class="ib" id="menu" aria-label="Back to categories">☰</button>
+<button class="ib" id="snd" aria-label="Toggle sound">♪</button>
+
+<div id="card" class="px g">
+  <div id="clab">PROMPT 1 OF 7</div>
+  <div id="q"></div>
+  <div id="hint"></div>
+</div>
+<div id="bar" class="g">
+  <div id="ring"><div id="tnum">25</div></div>
+  <div class="iw"><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type one answer…" aria-label="Your answer"><div id="fill"></div></div>
+  <button class="pb" id="go">Dive</button>
+  <button class="pb g2" id="skip">Skip</button>
+</div>
+
+<div id="result" class="ov" data-tier="0" aria-live="polite">
+  <canvas id="rsprite" width="16" height="16"></canvas>
+  <div id="rtier"></div>
+  <div id="rans"></div>
+  <div id="rpts"></div>
+  <div id="rline"></div>
+  <div id="rextra"></div>
+  <button id="rbtn" class="descend"><span id="rbl">Descend</span><i class="tri"></i></button>
+</div>
+
+<div id="intro" class="ov"><div class="px box">
+  <label>Dive</label>
+  <h1 id="ititle"></h1>
+  <p id="iblurb"></p>
+  <p id="inote" class="note"></p>
+  <div class="btns"><button class="pb" id="begin">Start diving</button><a class="pb g2" href="index.html">Menu</a></div>
+</div></div>
+
+<div id="end" class="ov"><div class="px box">
+  <label>Dive complete</label>
+  <p class="big"><span id="tot">0</span>m</p>
+  <p id="zone" style="margin:6px 0 4px"></p>
+  <p style="margin:0 0 10px">Score <b class="pk" id="fsc">0</b></p>
+  <div id="list"></div>
+  <div class="btns"><button class="pb" id="again">Dive again</button><button class="pb g2" id="copy">Copy result</button><button class="pb g2" id="sugcat" hidden>Suggest a category</button><a class="pb g2" href="index.html" id="back">Menu</a></div>
+</div></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="data/phighting.js"></script>
+<script src="wiki.js"></script>
+<script src="suggest.js"></script>
+<script src="scene.js"></script>
+<script src="sprites.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

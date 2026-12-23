@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krillion wiki checker: debug</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;background:#0d1b2e;color:#e8f4ff}
+select,input,button{font:inherit;padding:8px;margin:4px 0;width:100%;box-sizing:border-box}pre{background:#07121f;padding:12px;overflow:auto;white-space:pre-wrap}
+.ok{color:#4be3a8}.bad{color:#ff8aa5}a{color:#4fd8f5}h2{margin-top:28px}</style></head><body>
+<h1>Wiki checker: debug</h1>
+<p>Use this page on your live site to see exactly what the game sees. First press <b>Test connection</b>: it asks each wiki for a tiny reply
+and tells you whether your browser could reach it. Then try real answers below.</p>
+
+<h2>1. Can this browser reach the wikis?</h2>
+<label>Game <select id="g"><option value="ME">Obscure Middle-earth</option><option value="PH">Obscure PHIGHTING!</option></select></label>
+<button id="conn">Test connection</button>
+<pre id="cout">Not run yet.</pre>
+
+<h2>2. Try an answer</h2>
+<label>Prompt <select id="p"></select></label>
+<label>Answer <input id="a" placeholder="e.g. Fosco"></label>
+<button id="go">Check</button>
+<pre id="out">Waiting…</pre>
+
+<script src="config.js"></script><script src="common.js"></script><script src="wiki.js"></script>
+<script src="data/middle-earth.js"></script><script>window.ME=window.CATEGORY;</script>
+<script src="data/phighting.js"></script><script>window.PH=window.CATEGORY;</script>
+<script>
+const $g=document.getElementById("g"),$p=document.getElementById("p"),out=document.getElementById("out"),cout=document.getElementById("cout");
+const span=(t,c)=>{const s=document.createElement("span");s.className=c||"";s.textContent=t;return s;};
+function fill(){const C=window[$g.value];$p.innerHTML="";C.prompts.forEach(p=>{const o=document.createElement("option");o.value=p.t;o.textContent=p.t+((C.wikiRules||{})[p.t]?"":"  (no wiki rule)");$p.appendChild(o);});}
+$g.onchange=fill;fill();
+
+document.getElementById("conn").onclick=async()=>{
+  const C=window[$g.value];cout.textContent="";
+  for(const s of (C.wikis||[])){
+    cout.appendChild(document.createTextNode(s.name+"  ("+s.api+")\n   "));
+    try{
+      const d=await Wiki.api(s.api,{action:"query",meta:"siteinfo"});
+      const g=d&&d.query&&d.query.general;
+      cout.appendChild(span("REACHED: "+(g?g.generator+", "+g.sitename:"answered, but not a MediaWiki reply"),"ok"));
+    }catch(e){cout.appendChild(span("FAILED: "+(e.detail||e.code||e)+(e.detail&&/CORS|network/.test(e.detail)?"  (blocked by the browser, an ad blocker, or the site refuses cross-site reads)":""),"bad"));}
+    cout.appendChild(document.createTextNode("\n\n"));
+  }
+  if(!(C.wikis||[]).length)cout.textContent="This game has no wikis configured.";
+};
+
+document.getElementById("go").onclick=async()=>{
+  const C=window[$g.value],rule=(C.wikiRules||{})[$p.value],a=document.getElementById("a").value;
+  out.textContent="Looking up…";
+  const lines=[];let verdict=null;
+  for(const s of (C.wikis||[])){
+    lines.push("== "+s.name+" ==");
+    try{
+      const pg=await Wiki.find(s.api,a);
+      if(!pg){lines.push("No page matched “"+a+"”.","");continue;}
+      const ok=Wiki.judge(rule,pg);
+      lines.push("Resolved page: "+pg.title+"  (typed: "+pg.typed+")","Page length: "+pg.length+" bytes, so tier "+Wiki.tier(pg.length),"Categories: "+(pg.cats.join(", ")||"(none)"),"Rule says: "+(ok?"ACCEPT":rule?"REJECT (no category matched)":"no rule for this prompt"),"");
+      if(ok&&!verdict)verdict="ACCEPTED via "+s.name;
+    }catch(e){lines.push("FAILED: "+(e.detail||e.code||e),"");}
+  }
+  out.textContent=lines.join("\n")+"\nRule: "+JSON.stringify(rule)+"\n\n";
+  out.appendChild(span(verdict||"The game would REJECT this answer.",verdict?"ok":"bad"));
+};
+</script></body></html>
