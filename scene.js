@@ -19,30 +19,31 @@ function drawBoat(bx,by){
   c.fillStyle="#7fb8c8";c.fillRect(bx-3,by-8,2,3);c.fillRect(bx+2,by-8,2,3);
   c.fillStyle="#ff5c7c";c.fillRect(bx-9,by-21,7,3);c.fillRect(bx-8,by-18,4,2);
 }
-function drawShrimp(c,x,y,t,swim){
+function drawShrimp(c,x,y,t,swim,P){
+  P=Object.assign({body:"#ff4a68",body2:"#e5305a",hi:"#ff8aa0",shade:"#b2203f",legs:"#ff9db2",t1:"#ff7a92",t2:"#ff5f80",eye:"#1a0a14",ant1:"#ff9db2",ant2:"#ff7a92"},P||{});
   const N=15,cxs=x+1,cys=y+3,pts=[];
   for(let i=0;i<N;i++){const u=i/(N-1),a=-.45-u*3.4,r=7-u*1.4;pts.push({u,a,x:cxs+Math.cos(a)*r,y:cys+Math.sin(a)*r,sz:Math.round(5-u*2.6)});}
   const R=(px,py,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(px),Math.round(py),w,h);};
   // legs (pleopods) under the curve
   const lw=swim?Math.round(Math.sin(t/70)):0;
-  for(let i=3;i<N-1;i+=2){const p=pts[i];R(cxs+Math.cos(p.a)*(7-p.u*1.4-3.4),cys+Math.sin(p.a)*(7-p.u*1.4-3.4)+lw,1,2,"#ff9db2");}
+  for(let i=3;i<N-1;i+=2){const p=pts[i];R(cxs+Math.cos(p.a)*(7-p.u*1.4-3.4),cys+Math.sin(p.a)*(7-p.u*1.4-3.4)+lw,1,2,P.legs);}
   // body segments, back to front so the head sits on top
   for(let i=N-1;i>=0;i--){const p=pts[i],h=p.sz>>1;
-    R(p.x-h,p.y-h,p.sz,p.sz,i<5?"#ff4a68":"#e5305a");
-    if(i%3===2)R(p.x-h,p.y-h,p.sz,1,"#ff8aa0"); // back highlight
-    R(p.x-h,p.y+h,p.sz,1,"#b2203f");               // belly shade
+    R(p.x-h,p.y-h,p.sz,p.sz,i<5?P.body:P.body2);
+    if(i%3===2)R(p.x-h,p.y-h,p.sz,1,P.hi); // back highlight
+    R(p.x-h,p.y+h,p.sz,1,P.shade);               // belly shade
   }
   // tail fan
   const tp=pts[N-1],tx=tp.x,ty=tp.y;
-  R(tx-4,ty,2,1,"#ff7a92");R(tx-3,ty+1,2,2,"#ff5f80");R(tx-1,ty+1,2,3,"#ff7a92");R(tx+1,ty+1,2,2,"#ff5f80");
+  R(tx-4,ty,2,1,P.t1);R(tx-3,ty+1,2,2,P.t2);R(tx-1,ty+1,2,3,P.t1);R(tx+1,ty+1,2,2,P.t2);
   // head, rostrum, eye
   const hd=pts[0],hx=Math.round(hd.x),hy=Math.round(hd.y);
-  R(hx+2,hy-1,3,1,"#ff7a92");R(hx+4,hy-2,2,1,"#ff7a92"); // rostrum
-  R(hx+1,hy-1,2,2,"#1a0a14");R(hx+1,hy-1,1,1,"#ffffff"); // eye
+  R(hx+2,hy-1,3,1,P.t1);R(hx+4,hy-2,2,1,P.t1); // rostrum
+  R(hx+1,hy-1,2,2,P.eye);R(hx+1,hy-1,1,1,"#ffffff"); // eye
   // antennae
   const w=Math.sin(t/260);
-  for(let k=0;k<9;k++)R(hx+3+k,hy-3-Math.floor(k*.5)-(k>5?Math.round(w):0),1,1,"#ff9db2");
-  for(let k=0;k<7;k++)R(hx+3+k,hy-2-Math.floor(k*.25)+(k>4?Math.round(w):0),1,1,"#ff7a92");
+  for(let k=0;k<9;k++)R(hx+3+k,hy-3-Math.floor(k*.5)-(k>5?Math.round(w):0),1,1,P.ant1);
+  for(let k=0;k<7;k++)R(hx+3+k,hy-2-Math.floor(k*.25)+(k>4?Math.round(w):0),1,1,P.ant2);
 }
 function frame(t){
   sd+=(depth-sd)*.04; if(Math.abs(depth-sd)<.4)sd=depth;
@@ -92,4 +93,3 @@ requestAnimationFrame(frame);
 let ac=null,muted=false;
 function beep(f,d,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||"square";o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+(d||.12));o.stop(ac.currentTime+(d||.12));}catch(e){}}
 function chime(tier){for(let i=0;i<=tier;i++)setTimeout(()=>beep(300+i*90,.12),i*70);}
-
