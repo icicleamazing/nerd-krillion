@@ -120,7 +120,7 @@ async function verify(p, v, signal) {
   const r = await res.json();
   if (!r || typeof r !== "object" || r.error) throw { code: "upstream_error" };
   const urls = (Array.isArray(r.urls) ? r.urls : []).filter(u => typeof u === "string" && u.indexOf("https://") === 0 && u.length < 300).slice(0, 2);
-  let tier = Math.round(Number(r.tier)); if (!(tier >= 3)) tier = 4; if (tier > 6) tier = 6;
+  let tier = Math.round(Number(r.tier)); if (!(tier >= 3)) tier = 4; if (tier > 5) tier = 5;
   return {
     valid: r.valid === true, same: (typeof r.same_as === "string" && r.same_as) ? r.same_as : null,
     name: (typeof r.name === "string" && r.name.trim()) ? r.name.trim().slice(0, 60) : v.trim(), tier, urls,
