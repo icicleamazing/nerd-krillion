@@ -129,3 +129,9 @@ body:not([data-mode="result"]) #result{display:none!important}
 .t4,#result[data-tier="4"]{--tc:#ff8a2a}.t5,#result[data-tier="5"]{--tc:#8a3fe0}.t6,#result[data-tier="6"]{--tc:#ffe03a}
 #result[data-tier="0"]{--tc:#8b97a3}
 .chip.t5{color:#fff}
+
+/* dispute list */
+.disp{max-height:28vh;overflow:auto;margin:0 0 10px}
+.dispRow{display:flex;gap:10px;align-items:flex-start;margin:7px 0}
+.dispRow input{width:auto;margin:5px 0 0;flex:none}
+.dispRow label{font:15px/1.3 var(--px);letter-spacing:0;text-transform:none;color:var(--ink);display:block}

@@ -60,5 +60,5 @@ const Wiki = {
     return { ok: false, page: firstPage };
   },
   // Bigger wiki pages are better-known subjects, so they get an easier rarity tier.
-  tier(length) { return length > 25000 ? 3 : length > 8000 ? 4 : 5; }   // "one in a krillion" is reserved for the lists
+  tier(length) { return length > 25000 ? 3 : length > 8000 ? 4 : length > 2500 ? 5 : 6; }   // small page = few people know it
 };

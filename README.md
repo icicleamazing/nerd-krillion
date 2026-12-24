@@ -30,13 +30,14 @@ Open **`config.js`**. There are three places suggestions can go; fill in at leas
 | Setting | What happens | Notes |
 |---|---|---|
 | `suggestEmail: "you@example.com"` | The player's email app opens with the message filled in; they press send. | Easiest. Needs an email app on the player's device, and your address is visible in the page source. |
-| `formEndpoint: "https://formspree.io/f/..."` | Sent silently to your inbox. | Free tier at formspree.io (point it at your email). Your address stays out of the page. Use `formFields` for services that need an access key (Web3Forms). |
+| `formEndpoint` + `formFields` | The site sends the message and the service emails it to you. The player needs no email app. | **Recommended.** Web3Forms: enter your email at web3forms.com, they email you an access key, then set `formEndpoint: "https://api.web3forms.com/submit"` and `formFields: { access_key: "YOUR-KEY" }` (free plan: 250 messages a month at the time of writing). Formspree also works (`formEndpoint: "https://formspree.io/f/..."`). The access key is public by design, so anyone could send you junk up to your monthly cap. |
 | `githubRepo: "you/repo"` | Opens a pre-filled GitHub issue. | GitHub emails you when one is created. Issues are public. |
 
-If several are set, the order is formEndpoint, then suggestEmail, then githubRepo.
+If several are set, the order is formEndpoint, then suggestEmail, then githubRepo. If the form service fails, the game falls back to the next one that is filled in.
 
 Players see:
 - **Suggest it**: shown next to a rejected answer. Sends the prompt, the answer and their note. The timer pauses while the dialog is open.
+- **My answer should have counted**: on the results screen. Lists every answer the game rejected that round (ticked by default), lets the player add a note, and sends them to you.
 - **Suggest a category** and **Recommend a prompt**: on the results screen (the category button is also on the menu). The prompt button sends a "Name a …" prompt plus example answers.
 
 ## 3. Automatic answer detection (free)
@@ -82,7 +83,7 @@ After every prompt the game pauses on a result screen (a creature, the rating, y
 | One in a krillion | 100 | 1000 m |
 | No catch | 0 | 0 m |
 
-Each prompt is weighted so most answers are rare or more common, with 2 to 4 deep cuts (1 on short lists) and **exactly one** "one in a krillion". No list is shorter than 4 answers. Answers found on the wiki that aren't on a list never rate above deep cut. If you add answers, keep to that shape.
+Each prompt is weighted so most answers are rare or more common, with 2 to 4 deep cuts (1 on short lists). Every list has a "one in a krillion": exactly one normally, two on lists of 25+ answers and three on lists of 40+ (Middle-earth), always the most obscure entries. No list is shorter than 4 answers. Answers found on the wiki that aren't on a list are rated by how big their wiki page is, and a very small page can rate "one in a krillion". If you add answers, keep to that shape.
 
 Rating colours: no catch grey, plankton bluish-purple, too clever light blue, schooler green, rare orange, deep cut dark purple, one in a krillion yellow (`.t1` to `.t6` at the bottom of `style.css`, and the palettes in `sprites.js`).
 

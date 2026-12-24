@@ -36,11 +36,11 @@ function intro() {
   $("ititle").textContent = C.name;
   $("iblurb").textContent = C.blurb + " Seven prompts, 25 seconds each, one scoring answer per prompt. Answers that aren’t recognized don’t count, so keep trying until time runs out.";
   $("inote").textContent = checkingOn ? "Answer checking is on: if you type something that isn’t on my list, I’ll look it up on " + (CFG.verifyUrl ? "the web" : WIKIS.map(w => w.name).join(" or ")) + ". Real answers still score, and obscure ones score big. The timer pauses while I check." : "";
-  $("sugcat").hidden = !Suggest.enabled(); $("sugprompt").hidden = !Suggest.enabled();
+  $("sugcat").hidden = !Suggest.enabled(); $("sugprompt").hidden = !Suggest.enabled(); $("sugfix").hidden = !Suggest.enabled();
   mode("intro");
 }
 function start() {
-  run++; round = shuffle(C.prompts).slice(0, 7); idx = 0; results = [];
+  run++; round = shuffle(C.prompts).slice(0, 7); idx = 0; results = []; disputes.length = 0;
   depth = 0; sd = 0; cam = 0; bub = []; setScore(0); mode("game"); next();
 }
 function next() {
@@ -64,7 +64,13 @@ function reveal() {
   const p = round[idx], top = p.a.slice().sort((x, y) => y[1] - x[1])[0][0].split("|")[0];
   return " There were " + p.a.length + " answers on the list. Deepest: <b>" + esc(top) + "</b>.";
 }
+const disputes = [];
+function logDispute(a) {
+  const p = round[idx]; if (!p || !a) return;
+  if (!disputes.some(d => d.prompt === p.t && norm(d.answer) === norm(a)) && disputes.length < 30) disputes.push({ prompt: p.t, answer: a });
+}
 function reject(v, html) {
+  logDispute(v && v.trim());
   $("hint").innerHTML = '<span class="r">' + (html || "“" + esc(v.trim()) + "” isn’t on the list. Try another!") + "</span>" +
     (Suggest.enabled() ? ' <button class="sug" data-suggest="' + esc(v.trim()) + '">Suggest it</button>' : "");
   beep(120, .15, "sawtooth"); const i = $("inp"); i.classList.remove("shake"); void i.offsetWidth; i.classList.add("shake"); i.select();
@@ -120,7 +126,7 @@ async function verify(p, v, signal) {
   const r = await res.json();
   if (!r || typeof r !== "object" || r.error) throw { code: "upstream_error" };
   const urls = (Array.isArray(r.urls) ? r.urls : []).filter(u => typeof u === "string" && u.indexOf("https://") === 0 && u.length < 300).slice(0, 2);
-  let tier = Math.round(Number(r.tier)); if (!(tier >= 3)) tier = 4; if (tier > 5) tier = 5;
+  let tier = Math.round(Number(r.tier)); if (!(tier >= 3)) tier = 4; if (tier > 6) tier = 6;
   return {
     valid: r.valid === true, same: (typeof r.same_as === "string" && r.same_as) ? r.same_as : null,
     name: (typeof r.name === "string" && r.name.trim()) ? r.name.trim().slice(0, 60) : v.trim(), tier, urls,
@@ -182,6 +188,7 @@ function suggestAnswer(a) {
 $("hint").addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-suggest]"); if (b) suggestAnswer(b.getAttribute("data-suggest")); });
 $("sugcat").onclick = () => Suggest.open({ kind: "category", page: C.name });
 $("sugprompt").onclick = () => Suggest.open({ kind: "prompt", page: C.name });
+$("sugfix").onclick = () => Suggest.open({ kind: "dispute", page: C.name, items: disputes.slice() });
 $("rbtn").onclick = descend;
 document.addEventListener("keydown", e => {
   if (document.body.dataset.mode === "result" && Date.now() - resultAt > 500 && !e.repeat && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); descend(); }
