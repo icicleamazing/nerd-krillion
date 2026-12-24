@@ -12,8 +12,8 @@ window.KRILLION_CONFIG = {
 
   // 2) A form service (Formspree, Web3Forms...). Suggestions arrive in your inbox with no extra clicks for the player,
   //    and your email stays out of the page. Create a free form at formspree.io, point it at your email, and paste its URL here:
-  formEndpoint: "",            // e.g. "https://formspree.io/f/abcdwxyz"
-  formFields: {},              // extra fields some services need, e.g. { access_key: "..." } for Web3Forms
+formEndpoint: "https://api.web3forms.com/submit",
+formFields:   { access_key: "7e798358-16eb-42aa-baf4-28fa8d860c82" },
 
   // 3) A GitHub repository ("your-name/your-repo"). Opens a pre-filled issue; GitHub emails you when one is created.
   githubRepo: "",              // e.g. "alex/krillion"
