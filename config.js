@@ -19,7 +19,7 @@ window.KRILLION_CONFIG = {
   //           formFields:   { access_key: "PASTE-YOUR-KEY-HERE" },
   //    Formspree works too: formEndpoint: "https://formspree.io/f/xxxxxxxx" and leave formFields empty.
   formEndpoint: "https://api.web3forms.com/submit",
-  formFields: {access_key: "6d41f052-157b-4c70-9050-dd828ffc1b9d"},
+  formFields: { access_key: "6d41f052-157b-4c70-9050-dd828ffc1b9d" },
   //    If this service is ever down, the game falls back to option 1 or 3 below when they are filled in.
 
   // 3) A GitHub repository ("your-name/your-repo"). Opens a pre-filled issue; GitHub emails you when one is created.
