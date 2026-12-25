@@ -6,7 +6,7 @@ window.KRILLION_CONFIG = {
   // Fill in at least ONE of the three options below. If all are empty, the suggest buttons are hidden.
 
   // 1) YOUR EMAIL ADDRESS. The easiest option. Put it between the quotes:
-  suggestEmail: "",            // e.g. "you@example.com"
+  suggestEmail: "mathmind617@gmail.com",            // e.g. "you@example.com"
   //    How it works: the player's own email app opens with the suggestion filled in, and they press send.
   //    Downsides: it only works for players who have an email app set up, and your address is visible in the page source.
 
@@ -18,8 +18,8 @@ window.KRILLION_CONFIG = {
   //           formEndpoint: "https://api.web3forms.com/submit",
   //           formFields:   { access_key: "PASTE-YOUR-KEY-HERE" },
   //    Formspree works too: formEndpoint: "https://formspree.io/f/xxxxxxxx" and leave formFields empty.
-  formEndpoint: "",
-  formFields: {},
+  formEndpoint: "https://api.web3forms.com/submit",
+  formFields: {access_key: "6d41f052-157b-4c70-9050-dd828ffc1b9d"},
   //    If this service is ever down, the game falls back to option 1 or 3 below when they are filled in.
 
   // 3) A GitHub repository ("your-name/your-repo"). Opens a pre-filled issue; GitHub emails you when one is created.
